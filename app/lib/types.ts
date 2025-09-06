@@ -4,6 +4,27 @@ export interface PDFContent {
   fileName: string
 }
 
+export interface Chapter {
+  id: string
+  name: string
+  subjectId: string
+  noteCount: number
+  createdAt: string
+  order: number
+}
+
+export interface Subject {
+  id: string
+  name: string
+  emoji: string
+  color: string
+  noteCount: number
+  chapterCount: number
+  lastStudied?: string
+  createdAt: string
+  chapters?: Chapter[]
+}
+
 export interface Question {
   id: string
   question: string
@@ -13,6 +34,8 @@ export interface Question {
   category?: string
   pageNumber?: number
   selected?: boolean
+  subjectId?: string
+  chapterId?: string
 }
 
 export interface FlashCard {
@@ -25,3 +48,4 @@ export interface FlashCard {
 }
 
 export type StudyMode = 'flashcard' | 'quiz' | 'write'
+export type ViewMode = 'grid' | 'list' | 'board'
